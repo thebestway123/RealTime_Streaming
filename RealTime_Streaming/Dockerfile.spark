@@ -1,0 +1,9 @@
+# Dockerfile.spark
+FROM bitnamilegacy/spark:3.5.1
+
+# Cài đặt Python package cần thiết cho Sentiment Analysis
+USER root
+RUN pip install textblob
+# Cài đặt thêm nltk data cho TextBlob
+RUN python -m textblob.download_corpora
+USER 1001
